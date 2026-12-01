@@ -3,12 +3,14 @@ import { ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { AppointmentSection } from './components/AppointmentSection';
 import { ApproachSection } from './components/ApproachSection';
+import { FaqSection } from './components/FaqSection';
 import { FirstVisitSection } from './components/FirstVisitSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { HomeOverviewSection } from './components/HomeOverviewSection';
 import { PREMIUM_EASE } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
+import { PortfolioBadge } from './components/PortfolioBadge';
 import { ServicesSection } from './components/ServicesSection';
 import { TeamSection } from './components/TeamSection';
 import { SERVICES, ServiceCategory } from './data/practiceData';
@@ -114,6 +116,12 @@ export default function App() {
     navigateTo('contact');
   };
 
+  const handleOpenService = (serviceId: string) => {
+    setSelectedCategory('all');
+    setActiveServiceId(serviceId);
+    navigateTo('services');
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-[#f9f1e8] text-[#745844] dark:bg-[#2a1d12] dark:text-[#ddc3b0] transition-colors duration-300">
       <Navbar
@@ -156,7 +164,11 @@ export default function App() {
             {route === 'home' && (
               <>
                 <Hero t={t.hero} onNavigate={navigateTo} />
-                <HomeOverviewSection t={t.homeOverview} onNavigate={navigateTo} />
+                <HomeOverviewSection
+                  t={t.homeOverview}
+                  onNavigate={navigateTo}
+                  onOpenService={handleOpenService}
+                />
               </>
             )}
 
@@ -180,11 +192,17 @@ export default function App() {
               />
             )}
 
-            {route === 'first-visit' && <FirstVisitSection t={t.firstVisitSection} />}
+            {route === 'first-visit' && (
+              <>
+                <FirstVisitSection t={t.firstVisitSection} />
+                <FaqSection t={t.faqSection} />
+              </>
+            )}
 
             {route === 'contact' && (
               <AppointmentSection
                 t={t.appointmentSection}
+                mapTranslations={t.vectorMap}
                 services={t.servicesSection.items}
                 teamMembers={t.teamSection.members}
                 preselectedServiceId={bookingServiceId}
@@ -196,6 +214,7 @@ export default function App() {
       </main>
 
       <Footer t={t} onNavigate={navigateTo} />
+      <PortfolioBadge t={t.portfolioBadge} />
     </div>
   );
 }

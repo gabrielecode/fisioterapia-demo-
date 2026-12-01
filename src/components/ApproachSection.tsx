@@ -19,11 +19,11 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ t }) => {
 
       <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
         {/* Centered Header */}
-        <OrganicReveal className="mx-auto mb-16 max-w-[560px] text-center lg:mb-20">
+        <OrganicReveal className="mx-auto mb-16 max-w-[600px] text-center lg:mb-20">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
             {t.eyebrow}
           </p>
-          <h2 className="font-display mb-5 text-[34px] font-normal leading-[1.2] tracking-[-0.01em] text-[#322113] dark:text-[#f9f1e8] sm:text-[40px]">
+          <h2 className="font-display mb-5 text-[34px] font-normal leading-[1.2] tracking-[-0.01em] text-[#322113] dark:text-[#f9f1e8] sm:text-[40px] text-balance">
             {t.title}
           </h2>
           <p className="text-[16px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
@@ -57,8 +57,11 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ t }) => {
             <h3 className="font-display mb-4 text-[28px] font-normal leading-[1.22] text-[#322113] dark:text-[#f9f1e8] sm:text-[32px]">
               {t.band1Title}
             </h3>
-            <p className="mb-6 text-[16px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+            <p className="mb-4 text-[16px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
               {t.band1Body}
+            </p>
+            <p className="mb-6 text-[15px] leading-[1.7] text-[#745844]/95 dark:text-[#ddc3b0]/95">
+              {t.band1BodySecond}
             </p>
 
             <ul className="space-y-3">
@@ -83,8 +86,11 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ t }) => {
             <h3 className="font-display mb-4 text-[28px] font-normal leading-[1.22] text-[#322113] dark:text-[#f9f1e8] sm:text-[32px]">
               {t.band2Title}
             </h3>
-            <p className="mb-8 text-[16px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+            <p className="mb-4 text-[16px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
               {t.band2Body}
+            </p>
+            <p className="mb-8 text-[15px] leading-[1.7] text-[#745844]/95 dark:text-[#ddc3b0]/95">
+              {t.band2BodySecond}
             </p>
 
             {/* Grounded Organic Proof Figures */}
@@ -132,6 +138,89 @@ export const ApproachSection: React.FC<ApproachSectionProps> = ({ t }) => {
               </div>
             </div>
           </OrganicReveal>
+        </div>
+
+        {/* Three Clinical Pillars (Frameless Editorial Columns) */}
+        <div className="mt-24 border-t border-[#ddc3b0] dark:border-[#5c4331] pt-20">
+          <OrganicReveal className="mx-auto mb-14 max-w-[580px] text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
+              {t.pillarsEyebrow}
+            </p>
+            <h3 className="font-display mb-4 text-[30px] font-normal leading-[1.2] text-[#322113] dark:text-[#f9f1e8] sm:text-[36px] text-balance">
+              {t.pillarsTitle}
+            </h3>
+            <p className="text-[15px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+              {t.pillarsDescription}
+            </p>
+          </OrganicReveal>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {t.pillars.map((pillar, idx) => (
+              <OrganicReveal
+                key={pillar.number}
+                delay={idx * 0.06}
+                className="border-t border-[#ddc3b0] dark:border-[#5c4331] pt-6"
+              >
+                <span className="font-display mb-3 block text-[30px] font-normal leading-none text-[#c8956c] tabular-nums">
+                  {pillar.number}
+                </span>
+                <h4 className="font-display mb-3 text-[23px] font-normal leading-[1.25] text-[#322113] dark:text-[#f9f1e8]">
+                  {pillar.title}
+                </h4>
+                <p className="text-[14px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+                  {pillar.body}
+                </p>
+              </OrganicReveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Ticino Medical Network & Practice Environment */}
+        <div className="mt-24 border-t border-[#ddc3b0] dark:border-[#5c4331] pt-20">
+          <OrganicReveal className="mx-auto mb-12 max-w-[580px] text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
+              {t.networkEyebrow}
+            </p>
+            <h3 className="font-display mb-4 text-[30px] font-normal leading-[1.2] text-[#322113] dark:text-[#f9f1e8] sm:text-[36px] text-balance">
+              {t.networkTitle}
+            </h3>
+            <p className="text-[15px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+              {t.networkDescription}
+            </p>
+          </OrganicReveal>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {t.networkCards.map((card, idx) => (
+              <OrganicReveal key={card.title} delay={idx * 0.07}>
+                <div className="h-full rounded-[20px] border border-[#ddc3b0] dark:border-[#5c4331] bg-[#fff8f0] dark:bg-[#3a2a1c] p-7 sm:p-9">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c8956c]">
+                    {card.eyebrow}
+                  </p>
+                  <h4 className="font-display mb-3 text-[25px] font-normal leading-[1.24] text-[#322113] dark:text-[#f9f1e8]">
+                    {card.title}
+                  </h4>
+                  <p className="mb-6 text-[15px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+                    {card.body}
+                  </p>
+                  <ul className="space-y-2.5 border-t border-[#ddc3b0]/70 dark:border-[#5c4331] pt-5">
+                    {card.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#322113] dark:text-[#f9f1e8]"
+                      >
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </OrganicReveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

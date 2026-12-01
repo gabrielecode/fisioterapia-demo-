@@ -17,17 +17,17 @@ export const FirstVisitSection: React.FC<FirstVisitSectionProps> = ({ t }) => {
   return (
     <section
       id="first-visit"
-      className="relative overflow-hidden bg-[#fdebd3]/70 dark:bg-[#332417] mt-6 pt-16 pb-24 lg:pt-20 lg:pb-28 transition-colors duration-300"
+      className="relative overflow-hidden bg-[#fdebd3]/70 dark:bg-[#332417] mt-6 pt-16 pb-20 lg:pt-20 lg:pb-24 transition-colors duration-300"
     >
       <BotanicalCornerBranch className="animate-ambient pointer-events-none absolute -right-10 bottom-8 h-44 w-44 rotate-180 text-[#c8956c]/25 hidden lg:block" />
 
       <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
         {/* Centered Header */}
-        <OrganicReveal className="mx-auto mb-16 max-w-[540px] text-center">
+        <OrganicReveal className="mx-auto mb-16 max-w-[560px] text-center">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
             {t.eyebrow}
           </p>
-          <h2 className="font-display mb-5 text-[34px] font-normal leading-[1.2] tracking-[-0.01em] text-[#322113] dark:text-[#f9f1e8] sm:text-[40px]">
+          <h2 className="font-display mb-5 text-[34px] font-normal leading-[1.2] tracking-[-0.01em] text-[#322113] dark:text-[#f9f1e8] sm:text-[40px] text-balance">
             {t.title}
           </h2>
           <p className="text-[16px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
@@ -133,6 +133,80 @@ export const FirstVisitSection: React.FC<FirstVisitSectionProps> = ({ t }) => {
                 </div>
               </motion.div>
             </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Pre-Visit Practical Checklist */}
+        <div className="mt-20 border-t border-[#ddc3b0] dark:border-[#5c4331] pt-16">
+          <OrganicReveal className="mx-auto mb-10 max-w-[580px] text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
+              {t.checklistEyebrow}
+            </p>
+            <h3 className="font-display mb-3 text-[30px] font-normal leading-[1.2] text-[#322113] dark:text-[#f9f1e8] sm:text-[34px] text-balance">
+              {t.checklistTitle}
+            </h3>
+            <p className="text-[15px] leading-[1.7] text-[#745844] dark:text-[#ddc3b0]">
+              {t.checklistDescription}
+            </p>
+          </OrganicReveal>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {t.checklistGroups.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-[20px] border border-[#ddc3b0] dark:border-[#5c4331] bg-[#fff8f0] dark:bg-[#3a2a1c] p-7"
+              >
+                <h4 className="font-display mb-4 text-[24px] font-normal text-[#322113] dark:text-[#f9f1e8]">
+                  {group.title}
+                </h4>
+                <ul className="space-y-3 border-t border-[#ddc3b0]/70 dark:border-[#5c4331] pt-4">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-[#745844] dark:text-[#ddc3b0]"
+                    >
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-Week Recovery Milestones */}
+        <div className="mt-20 border-t border-[#ddc3b0] dark:border-[#5c4331] pt-16">
+          <OrganicReveal className="mx-auto mb-10 max-w-[540px] text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
+              {t.timelineEyebrow}
+            </p>
+            <h3 className="font-display text-[28px] font-normal leading-[1.2] text-[#322113] dark:text-[#f9f1e8] sm:text-[34px] text-balance">
+              {t.timelineTitle}
+            </h3>
+          </OrganicReveal>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {t.timelineMilestones.map((milestone) => (
+              <div
+                key={milestone.phase}
+                className="border-t border-[#ddc3b0] dark:border-[#5c4331] pt-5"
+              >
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c8956c]">
+                  {milestone.phase}
+                </p>
+                <h4 className="font-display mb-2.5 text-[22px] font-normal leading-[1.25] text-[#322113] dark:text-[#f9f1e8]">
+                  {milestone.title}
+                </h4>
+                <p className="text-[14px] leading-[1.68] text-[#745844] dark:text-[#ddc3b0]">
+                  {milestone.body}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

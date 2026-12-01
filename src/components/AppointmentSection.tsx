@@ -8,10 +8,12 @@ import {
   TranslationBundle,
 } from '../i18n/translations';
 import { BotanicalArcFlourish } from './BotanicalIcons';
+import { MinusioVectorMap } from './MinusioVectorMap';
 import { OrganicReveal, PREMIUM_EASE } from './MotionPrimitives';
 
 interface AppointmentSectionProps {
   t: TranslationBundle['appointmentSection'];
+  mapTranslations: TranslationBundle['vectorMap'];
   services: LocalizedService[];
   teamMembers: LocalizedTeamMember[];
   preselectedServiceId: string;
@@ -26,6 +28,7 @@ interface FormErrors {
 
 export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
   t,
+  mapTranslations,
   services,
   teamMembers,
   preselectedServiceId,
@@ -164,8 +167,8 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
           </p>
         </OrganicReveal>
 
-        <div className="mx-auto max-w-[680px]">
-          <div className="rounded-[20px] border border-[#ddc3b0] dark:border-[#5c4331] bg-[#fff8f0] dark:bg-[#3a2a1c] p-7 sm:p-11 shadow-[0_18px_42px_-24px_rgba(50,33,19,0.18)]">
+        <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7 rounded-[20px] border border-[#ddc3b0] dark:border-[#5c4331] bg-[#fff8f0] dark:bg-[#3a2a1c] p-7 sm:p-11 shadow-[0_18px_42px_-24px_rgba(50,33,19,0.18)]">
             {submittedSummary ? (
               <motion.div
                 initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
@@ -477,58 +480,93 @@ export const AppointmentSection: React.FC<AppointmentSectionProps> = ({
             )}
           </div>
 
-          {/* Unified Direct Contact Details Beneath Form -> info@sititicino.ch */}
-          <div className="mt-8 grid grid-cols-1 gap-5 px-2 sm:grid-cols-3">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-start gap-2.5 group"
-            >
-              <Mail
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-[13px] font-semibold text-[#c8956c] group-hover:text-[#b79279] transition-colors">
-                  {t.directEmailTitle}
-                </p>
-                <p className="text-[12px] text-[#888888] dark:text-[#b79279]">
-                  {t.directEmailSub}
-                </p>
-              </div>
-            </a>
+          {/* Right Column: Stylized Vector Map + Direct Contact Details -> info@sititicino.ch */}
+          <div className="lg:col-span-5 space-y-6">
+            <MinusioVectorMap t={mapTranslations} />
 
-            <div className="flex items-start gap-2.5">
-              <Clock
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-[13px] font-semibold text-[#322113] dark:text-[#f9f1e8] tabular-nums">
-                  {t.directHoursTitle}
-                </p>
-                <p className="text-[12px] text-[#888888] dark:text-[#b79279]">
-                  {t.directHoursSub}
-                </p>
+            <div className="rounded-[20px] border border-[#ddc3b0] dark:border-[#5c4331] bg-[#fff8f0] dark:bg-[#3a2a1c] p-6 space-y-4">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="flex items-start gap-3 group"
+              >
+                <Mail
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-[13px] font-semibold text-[#c8956c] group-hover:text-[#b79279] transition-colors">
+                    {t.directEmailTitle}
+                  </p>
+                  <p className="text-[12px] text-[#888888] dark:text-[#b79279]">
+                    {t.directEmailSub}
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-3 border-t border-[#ddc3b0]/60 dark:border-[#5c4331] pt-4">
+                <Clock
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-[13px] font-semibold text-[#322113] dark:text-[#f9f1e8] tabular-nums">
+                    {t.directHoursTitle}
+                  </p>
+                  <p className="text-[12px] text-[#888888] dark:text-[#b79279]">
+                    {t.directHoursSub}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 border-t border-[#ddc3b0]/60 dark:border-[#5c4331] pt-4">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-[13px] font-semibold text-[#322113] dark:text-[#f9f1e8]">
+                    {t.directMapTitle}
+                  </p>
+                  <p className="text-[12px] text-[#888888] dark:text-[#b79279]">
+                    {t.directMapSub}
+                  </p>
+                </div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div className="flex items-start gap-2.5">
-              <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-sage)]"
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-[13px] font-semibold text-[#322113] dark:text-[#f9f1e8]">
-                  {t.directMapTitle}
-                </p>
-                <p className="text-[12px] text-[#888888] dark:text-[#b79279]">
-                  {t.directMapSub}
+        {/* Calm Reassurance Band: What Happens Next */}
+        <div className="mx-auto mt-20 max-w-[1160px] border-t border-[#ddc3b0] dark:border-[#5c4331] pt-16">
+          <OrganicReveal className="mx-auto mb-10 max-w-[540px] text-center">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8956c]">
+              {t.reassuranceEyebrow}
+            </p>
+            <h3 className="font-display text-[28px] font-normal leading-[1.2] text-[#322113] dark:text-[#f9f1e8] sm:text-[32px] text-balance">
+              {t.reassuranceTitle}
+            </h3>
+          </OrganicReveal>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {t.reassuranceSteps.map((step) => (
+              <div
+                key={step.number}
+                className="border-t border-[#ddc3b0]/75 dark:border-[#5c4331] pt-5"
+              >
+                <span className="font-display mb-2 block text-[26px] font-normal leading-none text-[#c8956c] tabular-nums">
+                  {step.number}
+                </span>
+                <h4 className="mb-2 text-[16px] font-semibold text-[#322113] dark:text-[#f9f1e8]">
+                  {step.title}
+                </h4>
+                <p className="text-[14px] leading-[1.68] text-[#745844] dark:text-[#ddc3b0]">
+                  {step.body}
                 </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
