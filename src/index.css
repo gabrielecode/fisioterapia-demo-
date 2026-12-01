@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-base: #f9f1e8;
+  --bg-secondary: #fdebd3;
+  --bg-surface: #fff8f0;
+  --accent-soft: #ddc3b0;
+  --accent-mid: #b79279;
+  --accent-primary: #c8956c;
+  --text-deep: #322113;
+  --text-body: #745844;
+  --text-muted: #888888;
+  --accent-sage: #6a8068;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  --bg-base: #2a1d12;
+  --bg-secondary: #332417;
+  --bg-surface: #3a2a1c;
+  --accent-soft: #5c4331;
+  --accent-mid: #b79279;
+  --accent-primary: #c8956c;
+  --text-deep: #f9f1e8;
+  --text-body: #ddc3b0;
+  --text-muted: #b79279;
+  --accent-sage: #8da68a;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-body);
+    transition: background-color 300ms var(--motion-ease), color 300ms var(--motion-ease);
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-deep);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #c8956c;
+    outline-offset: 2px;
+  }
+}
+
+/* Ambient breathing animations for organic shapes & botanical line art (< 8px amplitude) */
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5px, -6px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes ambient-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-5px, 6px, 0) rotate(-1.2deg);
+  }
+}
+
+@keyframes error-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-11px);
+  }
+  40% {
+    transform: translateX(11px);
+  }
+  60% {
+    transform: translateX(-8px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-ambient {
+  animation: ambient-drift 15s ease-in-out infinite;
+}
+
+.animate-ambient-reverse {
+  animation: ambient-drift-reverse 18s ease-in-out infinite;
+}
+
+.animate-error-shake {
+  animation: error-shake 340ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Signature double-ring circular frame */
+.wellness-ring-frame {
+  position: relative;
+  border-radius: 9999px;
+  padding: 5px;
+  border: 2px solid #c8956c;
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 6px var(--bg-base), 0 0 0 7px var(--accent-soft);
+  transition: transform 350ms var(--motion-ease), box-shadow 350ms var(--motion-ease), background-color 300ms var(--motion-ease);
+}
+
+/* Interactive button anticipation + tactile settle (Premium zero-overshoot) */
+.btn-organic-primary {
+  background-color: #c8956c;
+  color: #ffffff;
+  transition: background-color 200ms var(--motion-ease), transform 200ms var(--motion-ease), box-shadow 200ms var(--motion-ease);
+}
+
+.btn-organic-primary:hover {
+  background-color: #b79279;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -6px rgba(50, 33, 19, 0.18);
+}
+
+.btn-organic-primary:active {
+  transform: translateY(0px) scale(0.97);
+  box-shadow: 0 2px 6px -2px rgba(50, 33, 19, 0.14);
+}
+
+.btn-organic-ghost {
+  background-color: transparent;
+  border: 1px solid #c8956c;
+  color: #c8956c;
+  transition: background-color 200ms var(--motion-ease), color 200ms var(--motion-ease), transform 200ms var(--motion-ease);
+}
+
+.btn-organic-ghost:hover {
+  background-color: #c8956c;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-organic-ghost:active {
+  transform: scale(0.97);
+}
+
+/* Directional underline for nav links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #c8956c;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--motion-ease);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ambient,
+  .animate-ambient-reverse {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+}

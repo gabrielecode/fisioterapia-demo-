@@ -1,0 +1,6 @@
+{
+  "name": "Studio Remorino",
+  "description": "Physiotherapy and holistic care in Minusio, Ticino — personalized rehabilitation, manual therapy, and gentle mobility support for adults and seniors from Locarno and Lugano.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
